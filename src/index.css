@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--primary-color);
+  --color-secondary: var(--secondary-color);
+  --color-accent: var(--accent-color);
+  --color-site-bg: var(--bg-color);
+  --color-site-text: var(--text-color);
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --primary-color: #2563eb;
+    --secondary-color: #f97316;
+    --accent-color: #3b82f6;
+    --bg-color: #ffffff;
+    --text-color: #1f2937;
+  }
+
+  .dark {
+    --bg-color: #0f172a;
+    --text-color: #f8fafc;
+  }
+}
+
+body {
+  @apply bg-site-bg text-site-text transition-colors duration-300;
+}
+
+.glass {
+  @apply bg-white/10 backdrop-blur-md border border-white/20;
+}
+
+.admin-input {
+  @apply w-full p-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-site-text focus:ring-2 focus:ring-primary outline-none;
+}
